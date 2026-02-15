@@ -1,0 +1,13 @@
+.idea/
+.gradle/
+build/
+local.properties
+*.iml
+*.keystore
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local Android SDK (if you use one)
+.android-sdk/
+
