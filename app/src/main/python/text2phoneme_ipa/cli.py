@@ -18,6 +18,7 @@ def main():
     phonemize_parser.add_argument("--zh-engine", choices=["lexicon", "pypinyin"], default="lexicon")
     phonemize_parser.add_argument("--zh-tone-sandhi", choices=["on", "off"], default="on")
     phonemize_parser.add_argument("--zh-ipa-style", choices=["sample", "raw"], default="sample")
+    phonemize_parser.add_argument("--zh-neutral-tone", default="", help="Neutral tone marker (default: empty)")
     phonemize_parser.add_argument("--en-oov", choices=["keep", "g2p_en", "drop"], default="keep")
     phonemize_parser.add_argument("--en-secondary-stress", choices=["keep", "drop"], default="drop")
 
@@ -48,6 +49,7 @@ def main():
         cfg.zh_engine = args.zh_engine
         cfg.zh_tone_sandhi = (args.zh_tone_sandhi == "on")
         cfg.zh_ipa_style = args.zh_ipa_style
+        cfg.zh_neutral_tone = args.zh_neutral_tone
         cfg.en_oov = args.en_oov
         cfg.en_secondary_stress = args.en_secondary_stress
         cfg.keep_punct = args.keep_punct

@@ -60,7 +60,11 @@ class Text2PhonemeIPA:
                     for py in py_list:
                         # Convert
                         # zh_ipa_style check
-                        ipa = self.zh_ipa.convert(py, style=self.config.zh_ipa_style)
+                        ipa = self.zh_ipa.convert(
+                            py,
+                            style=self.config.zh_ipa_style,
+                            neutral_tone=self.config.zh_neutral_tone,
+                        )
                         word_ipa_parts.append(ipa)
                         
                     chunk_ipa_parts.append("".join(word_ipa_parts))

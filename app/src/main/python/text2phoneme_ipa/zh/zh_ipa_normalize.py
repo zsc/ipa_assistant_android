@@ -5,9 +5,13 @@ def normalize_zh_ipa(ipa_with_spaces: str) -> str:
     2. Normalize diphthongs.
     3. Handle 'uo' -> 'wɔ'.
     4. Handle 'ue' -> 'ɥɛ'.
+    5. Normalize ü-series 'ɥi' -> 'y'.
     """
     # 1. Remove spaces
     ipa = ipa_with_spaces.replace(" ", "")
+
+    # 1.1 ü-series: ɥi -> y  (e.g. yun -> yn, jun -> tɕyn)
+    ipa = ipa.replace("ɥi", "y")
     
     # 2. Diphthongs
     # ai̯ -> aɪ

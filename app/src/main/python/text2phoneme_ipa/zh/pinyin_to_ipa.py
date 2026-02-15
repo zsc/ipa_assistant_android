@@ -2,6 +2,7 @@ import json
 import os
 from pathlib import Path
 from .zh_ipa_normalize import normalize_zh_ipa
+from .pinyin_ipa_rules import pinyin_base_to_ipa_with_spaces
 
 # Chao tone letters
 TONE_MAP = {
@@ -9,8 +10,8 @@ TONE_MAP = {
     '2': '˧˥',
     '3': '˨˩˦',
     '4': '˥˩',
-    '5': '', # Neutral
-    '0': ''  # Neutral
+    '5': '', # Neutral (override via neutral_tone argument)
+    '0': ''  # Neutral (override via neutral_tone argument)
 }
 
 # Minimal fallback map for the sample sentence and common words
@@ -47,7 +48,7 @@ class PinyinToIPA:
             except Exception as e:
                 print(f"Warning: Failed to load pinyin map from {map_path}: {e}")
         
-    def convert(self, pinyin_tone3: str, style: str = "sample") -> str:
+    def convert(self, pinyin_tone3: str, style: str = "sample", neutral_tone: str = "") -> str:
         """
         Convert pinyin (e.g., "zheng3") to IPA (e.g., "ʈʂəŋ˨˩˦")
         """
@@ -63,7 +64,9 @@ class PinyinToIPA:
             tone = pinyin_tone3[-1]
             
         # 2. Lookup base
-        ipa_raw = self.map.get(base, base) # Fallback to pinyin if unknown
+        ipa_raw = self.map.get(base)
+        if ipa_raw is None:
+            ipa_raw = pinyin_base_to_ipa_with_spaces(base) or base
         
         # 3. Normalize
         if style == "sample":
@@ -72,6 +75,9 @@ class PinyinToIPA:
             ipa_norm = ipa_raw.replace(" ", "")
             
         # 4. Append Tone
-        tone_suffix = TONE_MAP.get(tone, "")
+        if tone in {"5", "0"}:
+            tone_suffix = neutral_tone
+        else:
+            tone_suffix = TONE_MAP.get(tone, "")
         
         return ipa_norm + tone_suffix

@@ -49,7 +49,7 @@ def build_polyphone_table(phrase_dict_path: Path, output_path: Path):
     # 3. Write TSV
     print(f"Writing polyphones to {output_path}...")
     with open(output_path, 'w', encoding='utf-8', newline='') as f:
-        writer = csv.writer(f, delimiter='\t')
+        writer = csv.writer(f, delimiter='\t', lineterminator='\n')
         # Header
         writer.writerow(["char", "reading", "reading_toneless", "examples", "count"])
         
