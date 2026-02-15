@@ -3,6 +3,7 @@ pluginManagement {
         google()
         mavenCentral()
         gradlePluginPortal()
+        maven(url = "https://chaquo.com/maven")
     }
 }
 
@@ -11,9 +12,9 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven(url = "https://chaquo.com/maven")
     }
 }
 
 rootProject.name = "TryAndroid"
 include(":app")
-

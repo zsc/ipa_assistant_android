@@ -1,0 +1,13 @@
+# Header comment
+# format: phrase: pinyin
+中国人: zhong1 guo2 ren2
+长高: zhang3 gao1
+长江: chang2 jiang1
+银行: yin2 hang2
+行走: xing2 zou3
+快乐: kuai4 le4
+音乐: yin1 yue4
+重庆: chong2 qing4
+重量: zhong4 liang4
+还书: huan2 shu1
+还有: hai2 you3

@@ -1,0 +1,7 @@
+<resources>
+    <dimen name="screen_padding">12dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="card_padding">10dp</dimen>
+</resources>
+

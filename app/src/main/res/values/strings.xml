@@ -1,5 +1,10 @@
 <resources>
-    <string name="app_name">TryAndroid</string>
-    <string name="message">codex 来了</string>
-</resources>
+    <string name="app_name">IPA 助手</string>
 
+    <string name="input_hint">粘贴或输入文本</string>
+    <string name="paste_and_convert">一键粘贴</string>
+    <string name="convert">转换</string>
+    <string name="clear">清空</string>
+    <string name="clipboard_empty">剪贴板为空</string>
+    <string name="convert_failed">转换失败</string>
+</resources>

@@ -11,3 +11,9 @@ captures/
 # Local Android SDK (if you use one)
 .android-sdk/
 
+# Local dev symlink
+ipa_jieba
+
+# Python caches
+__pycache__/
+*.pyc
